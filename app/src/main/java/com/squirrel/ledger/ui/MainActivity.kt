@@ -70,6 +70,12 @@ class MainActivity : AppCompatActivity() {
             monthCal.add(Calendar.MONTH, 1)
             refresh()
         }
+        tvMonth.setOnClickListener {
+            MonthPicker.show(this, monthCal) { year, month ->
+                monthCal.set(year, month, 1)
+                refresh()
+            }
+        }
         tvBanner.setOnClickListener { openNotificationAccess() }
         findViewById<View>(R.id.btnAdd).setOnClickListener {
             startActivity(Intent(this, AddActivity::class.java))

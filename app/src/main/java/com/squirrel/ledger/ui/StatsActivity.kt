@@ -33,6 +33,12 @@ class StatsActivity : AppCompatActivity() {
         tvEmpty = findViewById(R.id.tvEmpty)
         container = findViewById(R.id.containerBars)
 
+        tvMonth.setOnClickListener {
+            MonthPicker.show(this, monthCal) { year, month ->
+                monthCal.set(year, month, 1)
+                render()
+            }
+        }
         findViewById<TextView>(R.id.btnPrevMonth).setOnClickListener {
             monthCal.add(Calendar.MONTH, -1)
             render()

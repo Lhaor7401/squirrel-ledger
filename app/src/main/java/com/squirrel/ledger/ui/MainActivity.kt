@@ -83,6 +83,9 @@ class MainActivity : AppCompatActivity() {
         findViewById<View>(R.id.btnStats).setOnClickListener {
             startActivity(Intent(this, StatsActivity::class.java))
         }
+        findViewById<View>(R.id.tvFilter).setOnClickListener {
+            startActivity(Intent(this, FilterActivity::class.java))
+        }
         findViewById<View>(R.id.btnSettings).setOnClickListener {
             startActivity(Intent(this, SettingsActivity::class.java))
         }
